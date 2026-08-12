@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Thredly - Real-time Chat</title>
     
-    <!-- Firebase SDKs (using CDN for simplicity) -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
     
@@ -41,7 +40,6 @@
             position: relative;
         }
         
-        /* ===== LOGIN SCREEN ===== */
         #login-screen {
             padding: 40px 25px;
             display: flex;
@@ -53,16 +51,11 @@
             text-align: center;
         }
         
-        #login-screen .logo {
-            font-size: 48px;
-            margin-bottom: 10px;
-        }
-        
         #login-screen h1 {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -1px;
         }
         
         #login-screen .subtitle {
@@ -79,12 +72,11 @@
             margin-bottom: 12px;
             outline: none;
             background: rgba(255,255,255,0.95);
-            transition: all 0.3s;
+            color: #1e293b;
         }
         
-        #login-screen input:focus {
-            transform: scale(1.02);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        #login-screen input::placeholder {
+            color: #94a3b8;
         }
         
         #login-screen button {
@@ -97,18 +89,11 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
-            margin-top: 5px;
         }
         
         #login-screen button:hover {
             transform: scale(1.02);
             box-shadow: 0 4px 20px rgba(255,255,255,0.3);
-        }
-        
-        #login-screen button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
         }
         
         .login-error {
@@ -118,29 +103,12 @@
             min-height: 20px;
         }
         
-        .login-features {
-            margin-top: 25px;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            font-size: 12px;
-            opacity: 0.7;
-        }
-        
-        .login-features span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        /* ===== CHAT SCREEN ===== */
         #chat-screen {
             display: none;
             flex-direction: column;
             height: 100%;
         }
         
-        /* Header */
         #chat-header {
             background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
             color: white;
@@ -189,12 +157,7 @@
             50% { opacity: 0.3; }
         }
         
-        #chat-header .header-actions {
-            display: flex;
-            gap: 12px;
-        }
-        
-        #chat-header .header-actions button {
+        #chat-header button {
             background: rgba(255,255,255,0.2);
             border: none;
             color: white;
@@ -205,11 +168,10 @@
             transition: background 0.2s;
         }
         
-        #chat-header .header-actions button:hover {
+        #chat-header button:hover {
             background: rgba(255,255,255,0.35);
         }
         
-        /* Room Selector */
         #room-selector {
             padding: 10px 16px;
             background: #f8fafc;
@@ -226,7 +188,6 @@
             border-radius: 20px;
             font-size: 14px;
             outline: none;
-            transition: border 0.3s;
             background: white;
         }
         
@@ -243,16 +204,13 @@
             cursor: pointer;
             font-weight: 600;
             font-size: 13px;
-            transition: all 0.3s;
-            white-space: nowrap;
+            transition: all 0.2s;
         }
         
         #room-selector button:hover {
             background: #4f46e5;
-            transform: scale(1.02);
         }
         
-        /* Online Users */
         #online-users {
             padding: 6px 16px;
             background: #f8fafc;
@@ -285,7 +243,6 @@
             display: inline-block;
         }
         
-        /* Messages */
         #messages-container {
             flex: 1;
             padding: 16px 16px 10px;
@@ -340,10 +297,6 @@
             text-align: right;
         }
         
-        .message.own .time {
-            color: rgba(255,255,255,0.7);
-        }
-        
         .message-empty {
             text-align: center;
             color: #94a3b8;
@@ -351,7 +304,6 @@
             font-size: 14px;
         }
         
-        /* Typing Indicator */
         #typing-indicator {
             align-self: flex-start;
             padding: 6px 16px;
@@ -386,7 +338,6 @@
             30% { transform: translateY(-6px); }
         }
         
-        /* Input Area */
         #input-area {
             padding: 10px 16px 12px;
             background: white;
@@ -403,7 +354,6 @@
             border-radius: 25px;
             font-size: 15px;
             outline: none;
-            transition: border 0.3s;
             background: #f8fafc;
         }
         
@@ -425,9 +375,9 @@
             border-radius: 25px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s;
             font-size: 15px;
             white-space: nowrap;
+            transition: all 0.2s;
         }
         
         #input-area button:hover:not(:disabled) {
@@ -438,10 +388,8 @@
         #input-area button:disabled {
             opacity: 0.5;
             cursor: not-allowed;
-            transform: none;
         }
         
-        /* Status Bar */
         #status-bar {
             padding: 6px 16px;
             text-align: center;
@@ -456,7 +404,6 @@
             display: none !important;
         }
         
-        /* Scrollbar */
         #messages-container::-webkit-scrollbar {
             width: 4px;
         }
@@ -466,7 +413,20 @@
             border-radius: 4px;
         }
         
-        /* Responsive */
+        .setup-guide {
+            background: #fef3c7;
+            padding: 12px 16px;
+            border-bottom: 2px solid #f59e0b;
+            font-size: 13px;
+            color: #92400e;
+            flex-shrink: 0;
+        }
+        
+        .setup-guide a {
+            color: #6366f1;
+            font-weight: 600;
+        }
+        
         @media (max-width: 480px) {
             #app {
                 border-radius: 0;
@@ -482,24 +442,21 @@
 <body>
 
 <div id="app">
-    <!-- ===== LOGIN SCREEN ===== -->
+    <!-- LOGIN SCREEN -->
     <div id="login-screen">
-        <div class="logo">💬</div>
-        <h1>Thredly</h1>
+        <h1>💬 Thredly</h1>
         <p class="subtitle">Real-time chat with friends</p>
         <input type="text" id="username-input" placeholder="Enter your name..." />
-        <button id="login-btn">Join Chat</button>
+        <input type="text" id="room-input-login" placeholder="Room code (e.g., friends)" value="main" />
+        <button id="login-btn">🚀 Join Chat</button>
         <div class="login-error" id="login-error"></div>
-        <div class="login-features">
-            <span>🔒 Private</span>
-            <span>⚡ Real-time</span>
-            <span>📱 Free</span>
+        <div style="margin-top: 20px; font-size: 12px; opacity: 0.6;">
+            🔒 Everyone in the same room can chat
         </div>
     </div>
 
-    <!-- ===== CHAT SCREEN ===== -->
+    <!-- CHAT SCREEN -->
     <div id="chat-screen">
-        <!-- Header -->
         <div id="chat-header">
             <div class="user-info">
                 <div class="avatar" id="user-avatar">👤</div>
@@ -508,64 +465,76 @@
                     <span class="online-dot"></span>
                 </div>
             </div>
-            <div class="header-actions">
-                <button id="logout-btn">Leave</button>
-            </div>
+            <button id="logout-btn">Leave</button>
         </div>
 
-        <!-- Room Selector -->
         <div id="room-selector">
-            <input type="text" id="room-input" placeholder="Room code (e.g., friends)" value="main" />
-            <button id="join-room-btn">Join</button>
+            <input type="text" id="room-input" placeholder="Change room..." />
+            <button id="join-room-btn">Switch</button>
         </div>
 
-        <!-- Online Users -->
         <div id="online-users">
             <span style="font-weight: 600;">👥 Online:</span>
             <span id="online-count">0</span>
             <span id="users-list"></span>
         </div>
 
-        <!-- Messages -->
         <div id="messages-container">
             <div class="message-empty">💬 Join a room to start chatting</div>
         </div>
 
-        <!-- Typing Indicator -->
         <div id="typing-indicator">
             Someone is typing<span class="dots"><span></span><span></span><span></span></span>
         </div>
 
-        <!-- Input -->
         <div id="input-area">
             <input type="text" id="message-input" placeholder="Type a message..." disabled />
             <button id="send-btn" disabled>Send</button>
         </div>
 
-        <!-- Status -->
-        <div id="status-bar">🟢 Connecting...</div>
+        <div id="status-bar">🔄 Connecting...</div>
     </div>
 </div>
 
 <script>
     // ================================================================
-    // 🔥 YOUR FIREBASE CONFIG - PASTED FROM FIREBASE CONSOLE
+    // 🔥 YOUR FIREBASE CONFIG - PASTED EXACTLY AS PROVIDED
     // ================================================================
     const firebaseConfig = {
-        apiKey: "AIZaSyAuZs5o0Zy8v26F0y4odyLXvodzx7GGIRw",
+        apiKey: "AIzaSyAuZs5o0Zy8v26FOy4odyLXvodzx7GGIRw",
         authDomain: "threadly-14242.firebaseapp.com",
         projectId: "threadly-14242",
         storageBucket: "threadly-14242.firebasestorage.app",
         messagingSenderId: "847357238252",
         appId: "1:847357238252:web:23d8b9c205afd301f2fec9",
-        measurementId: "G-96P3P525S3K"
+        measurementId: "G-96P3P52S3K"
     };
 
+    console.log('🔥 Initializing Firebase with config:', firebaseConfig);
+
     // Initialize Firebase
-    firebase.initializeApp(firebaseConfig);
+    try {
+        firebase.initializeApp(firebaseConfig);
+        console.log('✅ Firebase initialized successfully!');
+        document.getElementById('status-bar').textContent = '🟢 Firebase connected';
+    } catch (e) {
+        console.error('❌ Firebase init error:', e);
+        document.getElementById('status-bar').textContent = '🔴 Firebase error: ' + e.message;
+    }
+
     const db = firebase.database();
 
-    console.log('🔥 Thredly initialized with Firebase!');
+    // Check Firebase connection
+    const connectedRef = db.ref('.info/connected');
+    connectedRef.on('value', (snap) => {
+        if (snap.val() === true) {
+            console.log('✅ Connected to Firebase Realtime Database!');
+            document.getElementById('status-bar').textContent = '🟢 Connected to Firebase';
+        } else {
+            console.log('❌ Disconnected from Firebase');
+            document.getElementById('status-bar').textContent = '🔴 Disconnected - check Firebase setup';
+        }
+    });
 
     // ================================================================
     // DOM ELEMENTS
@@ -573,6 +542,7 @@
     const loginScreen = document.getElementById('login-screen');
     const chatScreen = document.getElementById('chat-screen');
     const usernameInput = document.getElementById('username-input');
+    const roomInputLogin = document.getElementById('room-input-login');
     const loginBtn = document.getElementById('login-btn');
     const loginError = document.getElementById('login-error');
     
@@ -590,9 +560,6 @@
     const usersList = document.getElementById('users-list');
     const onlineCount = document.getElementById('online-count');
 
-    // ================================================================
-    // STATE
-    // ================================================================
     let currentUser = null;
     let currentRoom = null;
     let messageListener = null;
@@ -606,15 +573,21 @@
     usernameInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') login();
     });
+    roomInputLogin.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') login();
+    });
 
     function login() {
         const name = usernameInput.value.trim();
+        const room = roomInputLogin.value.trim() || 'main';
+        
         if (!name) {
             loginError.textContent = '⚠️ Please enter your name';
             return;
         }
         
-        // Generate unique user ID
+        console.log(`👤 Logging in as "${name}" in room "${room}"`);
+        
         const userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
         currentUser = {
             id: userId,
@@ -622,8 +595,8 @@
             avatar: name.charAt(0).toUpperCase()
         };
         
-        // Save to localStorage
         localStorage.setItem('thredly_user', JSON.stringify(currentUser));
+        localStorage.setItem('thredly_room', room);
         
         loginScreen.classList.add('hidden');
         chatScreen.style.display = 'flex';
@@ -631,36 +604,34 @@
         userNameDisplay.textContent = name;
         userAvatar.textContent = name.charAt(0).toUpperCase();
         
-        // Set user as online
+        // Set user online
         db.ref('users/' + userId).set({
             name: name,
             online: true,
             lastSeen: firebase.database.ServerValue.TIMESTAMP
+        }).then(() => {
+            console.log('✅ User profile saved');
+        }).catch((err) => {
+            console.error('❌ Error saving user:', err);
         });
         
-        // Listen for online users
         listenForOnlineUsers();
-        
-        // Auto-join room
-        const defaultRoom = roomInput.value.trim() || 'main';
-        joinRoom(defaultRoom);
+        joinRoom(room);
         
         statusBar.textContent = '🟢 Connected as ' + name;
         
-        // Handle disconnect
         window.addEventListener('beforeunload', () => {
-            db.ref('users/' + userId).update({
-                online: false,
-                lastSeen: firebase.database.ServerValue.TIMESTAMP
-            });
-            if (currentRoom) {
-                db.ref('rooms/' + currentRoom + '/users/' + userId).remove();
+            if (currentUser) {
+                db.ref('users/' + currentUser.id).update({
+                    online: false,
+                    lastSeen: firebase.database.ServerValue.TIMESTAMP
+                });
             }
         });
     }
 
     // ================================================================
-    // ONLINE USERS (REAL-TIME)
+    // ONLINE USERS
     // ================================================================
     function listenForOnlineUsers() {
         db.ref('users').on('value', (snapshot) => {
@@ -672,7 +643,7 @@
             
             Object.keys(users).forEach((key) => {
                 const user = users[key];
-                if (user.online && key !== currentUser.id) {
+                if (user.online && key !== currentUser?.id) {
                     onlineList.push(user.name);
                     count++;
                 }
@@ -707,7 +678,8 @@
     function joinRoom(room) {
         if (!currentUser) return;
         
-        // Leave previous room
+        console.log(`📡 Joining room: "${room}"`);
+        
         if (currentRoom) {
             if (messageListener) {
                 db.ref('rooms/' + currentRoom + '/messages').off();
@@ -719,26 +691,21 @@
         
         currentRoom = room;
         roomInput.value = room;
+        localStorage.setItem('thredly_room', room);
         
-        // Add user to room
         db.ref('rooms/' + room + '/users/' + currentUser.id).set({
             name: currentUser.name,
             online: true
+        }).then(() => {
+            console.log(`✅ Joined room: "${room}"`);
+        }).catch((err) => {
+            console.error(`❌ Error joining room:`, err);
         });
         
-        // Save room to localStorage
-        localStorage.setItem('thredly_room', room);
-        
-        // Clear messages
         messagesContainer.innerHTML = '';
-        
-        // Listen for messages
         listenForMessages(room);
-        
-        // Listen for typing
         listenForTyping(room);
         
-        // Enable input
         messageInput.disabled = false;
         sendBtn.disabled = false;
         messageInput.focus();
@@ -748,18 +715,22 @@
     }
 
     // ================================================================
-    // MESSAGES (REAL-TIME)
+    // MESSAGES - REAL TIME LISTENER (THE MAGIC PART!)
     // ================================================================
     function listenForMessages(room) {
         if (messageListener) {
             db.ref('rooms/' + room + '/messages').off();
         }
         
+        console.log(`👂 Listening for messages in room: "${room}"`);
+        
+        // THIS IS THE REAL-TIME LISTENER THAT MAKES IT WORK!
         messageListener = db.ref('rooms/' + room + '/messages')
             .orderByChild('timestamp')
             .on('child_added', (snapshot) => {
                 const data = snapshot.val();
                 const isOwn = data.userId === currentUser.id;
+                console.log(`📩 New message from ${data.userName}: "${data.text}"`);
                 addMessage(data.text, data.userName, isOwn, data.timestamp);
             });
     }
@@ -806,24 +777,32 @@
 
     function sendMessage() {
         const text = messageInput.value.trim();
-        if (!text || !currentRoom || !currentUser) return;
+        if (!text || !currentRoom || !currentUser) {
+            console.log('⚠️ Cannot send empty message');
+            return;
+        }
         
+        console.log(`📤 Sending: "${text}"`);
+        
+        // Push message to Firebase - THIS IS WHERE MESSAGES ARE STORED
         db.ref('rooms/' + currentRoom + '/messages').push({
             userId: currentUser.id,
             userName: currentUser.name,
             text: text,
             timestamp: firebase.database.ServerValue.TIMESTAMP
+        }).then(() => {
+            console.log(`✅ Message sent successfully`);
+        }).catch((err) => {
+            console.error(`❌ Error sending:`, err);
         });
         
         messageInput.value = '';
-        
-        // Stop typing
         clearTimeout(typingTimeout);
         db.ref('rooms/' + currentRoom + '/typing/' + currentUser.id).remove();
     }
 
     // ================================================================
-    // TYPING INDICATOR (REAL-TIME)
+    // TYPING INDICATOR
     // ================================================================
     function handleTyping() {
         if (!currentRoom || !currentUser) return;
@@ -867,33 +846,23 @@
     // LOGOUT
     // ================================================================
     logoutBtn.addEventListener('click', () => {
+        console.log('👋 Logging out...');
         if (currentUser) {
             db.ref('users/' + currentUser.id).update({
                 online: false,
                 lastSeen: firebase.database.ServerValue.TIMESTAMP
             });
-            
             if (currentRoom) {
                 db.ref('rooms/' + currentRoom + '/users/' + currentUser.id).remove();
-                db.ref('rooms/' + currentRoom + '/typing/' + currentUser.id).remove();
             }
         }
-        
         if (messageListener) {
             db.ref('rooms/' + currentRoom + '/messages').off();
         }
-        
         chatScreen.style.display = 'none';
         loginScreen.classList.remove('hidden');
-        loginError.textContent = '';
-        usernameInput.value = '';
-        messagesContainer.innerHTML = '';
-        messageInput.disabled = true;
-        sendBtn.disabled = true;
         currentUser = null;
         currentRoom = null;
-        isTyping = false;
-        
         localStorage.removeItem('thredly_user');
         localStorage.removeItem('thredly_room');
     });
@@ -908,6 +877,7 @@
         try {
             currentUser = JSON.parse(savedUser);
             if (currentUser && currentUser.id) {
+                console.log(`🔄 Auto-login as ${currentUser.name}`);
                 loginScreen.classList.add('hidden');
                 chatScreen.style.display = 'flex';
                 userNameDisplay.textContent = currentUser.name;
@@ -925,11 +895,13 @@
                 statusBar.textContent = '🟢 Reconnected as ' + currentUser.name;
             }
         } catch (e) {
-            console.log('Auto-login failed');
+            console.error('❌ Auto-login failed:', e);
         }
     }
 
-    console.log('🔥 Thredly is running! Share this app with friends!');
+    console.log('🔥 Thredly is ready!');
+    console.log('📱 Share this app with friends to chat in real-time!');
+    console.log('💡 Make sure everyone uses the SAME room code');
 </script>
 </body>
 </html>
